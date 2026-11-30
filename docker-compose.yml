@@ -1,0 +1,11 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Set LLM_BACKEND=llama_server and point LLAMA_SERVER_URL to your llama-server for live inference.
+      LLM_BACKEND: "${LLM_BACKEND:-mock}"
+      LLAMA_SERVER_URL: "${LLAMA_SERVER_URL:-http://host.docker.internal:8080}"
+      ASSISTANT_PUBLIC_ENABLED: "${ASSISTANT_PUBLIC_ENABLED:-true}"
+    restart: unless-stopped

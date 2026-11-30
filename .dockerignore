@@ -1,0 +1,16 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.DS_Store
+*.gguf
+*.safetensors
+*.dat
+*.tar.gz
+colab
+datasets
+manifests
+docs
+tests

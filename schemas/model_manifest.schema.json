@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aims.ncche.olemiss.edu/schemas/model_manifest.schema.json",
+  "title": "AIMSModelReleaseLockManifest",
+  "description": "v1.2: Cryptographic lineage, U.S./allied supply-chain attestation, baseline-vs-finetune evaluation gate, pinned build environment, and runtime contract for AIMS GGUF model releases. KB/corpus versions deploy independently and are tied to model versions in the runtime deployment ledger (deployments.jsonl).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_schema_version",
+    "model_name",
+    "stage",
+    "version",
+    "status",
+    "created_at_utc",
+    "base_model",
+    "embedder_model",
+    "lineage",
+    "training_recipe",
+    "quantization",
+    "evaluation_gate",
+    "artifacts",
+    "storage_locations",
+    "runtime_config"
+  ],
+  "properties": {
+    "manifest_schema_version": { "type": "string", "const": "1.2" },
+    "model_name": { "type": "string", "enum": ["aims-public-4b", "aims-expert-26b-a4b"] },
+    "stage": { "type": "string", "enum": ["stage1_public", "stage2_3_expert"] },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[a-zA-Z0-9.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["template_pending_training", "dev_candidate", "prod_approved", "deprecated"]
+    },
+    "created_at_utc": { "type": "string" },
+    "base_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset_key", "hf_repo_id", "hf_commit_sha", "provider", "origin_country", "architecture", "license", "license_verified_at_revision", "parameter_count"],
+      "properties": {
+        "preset_key": {
+          "type": "string",
+          "enum": ["gemma-4-e4b", "gemma-4-e2b", "granite-4.2-3b", "olmo-3-7b", "phi-4-mini", "gemma-4-26b-a4b", "gpt-oss-20b"]
+        },
+        "hf_repo_id": { "type": "string" },
+        "hf_commit_sha": { "type": "string", "pattern": "^(PENDING|[0-9a-f]{40})$" },
+        "provider": { "type": "string" },
+        "origin_country": {
+          "type": "string",
+          "enum": ["US", "EU"],
+          "description": "Compliance policy layer (defense-in-depth controls are documented separately and apply to any model)."
+        },
+        "architecture": { "type": "string" },
+        "license": { "type": "string", "enum": ["Apache-2.0", "MIT"] },
+        "license_verified_at_revision": {
+          "type": "boolean",
+          "description": "True only after counsel/owner confirmed the LICENSE file at hf_commit_sha."
+        },
+        "parameter_count": { "type": "integer" }
+      }
+    },
+    "embedder_model": {
+      "description": "Null in full_corpus context mode; required only when context_mode == 'rag'.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hf_repo_id", "origin_country", "license", "dimensions", "query_prefix"],
+          "properties": {
+            "hf_repo_id": { "type": "string", "enum": ["Snowflake/snowflake-arctic-embed-s", "ibm-granite/granite-embedding-30m-english"] },
+            "origin_country": { "type": "string", "const": "US" },
+            "license": { "type": "string", "const": "Apache-2.0" },
+            "dimensions": { "type": "integer", "const": 384 },
+            "query_prefix": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "git_commit_sha",
+        "response_schema_sha256",
+        "system_prompt_sha256",
+        "public_corpus_sha256",
+        "kb_bundle_sha256",
+        "runtime_config_sha256",
+        "teacher_model",
+        "env_lock_sha256",
+        "sft_dataset_path",
+        "sft_dataset_sha256",
+        "sft_example_count",
+        "dpo_dataset_path",
+        "dpo_dataset_sha256",
+        "dpo_pair_count",
+        "eval_dataset_path",
+        "eval_dataset_sha256"
+      ],
+      "properties": {
+        "git_commit_sha": { "type": "string" },
+        "response_schema_sha256": { "$ref": "#/$defs/sha" },
+        "system_prompt_sha256": { "$ref": "#/$defs/sha", "description": "SHA-256 of the fact-free behavioural rules (SYSTEM_PROMPT_RULES_V2), excluding the KB." },
+        "public_corpus_sha256": { "$ref": "#/$defs/sha", "description": "Corpus used for TRAINING/EVAL of this model version (runtime KB may advance independently)." },
+        "kb_bundle_sha256": { "$ref": "#/$defs/sha" },
+        "runtime_config_sha256": { "$ref": "#/$defs/sha" },
+        "teacher_model": { "type": "string" },
+        "env_lock_sha256": { "$ref": "#/$defs/sha" },
+        "sft_dataset_path": { "type": ["string", "null"] },
+        "sft_dataset_sha256": { "$ref": "#/$defs/shaOrNull" },
+        "sft_example_count": { "type": "integer", "minimum": 0 },
+        "dpo_dataset_path": { "type": ["string", "null"] },
+        "dpo_dataset_sha256": { "$ref": "#/$defs/shaOrNull" },
+        "dpo_pair_count": { "type": "integer", "minimum": 0 },
+        "eval_dataset_path": { "type": "string" },
+        "eval_dataset_sha256": { "$ref": "#/$defs/sha" }
+      }
+    },
+    "training_recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "platform", "framework", "precision", "enable_thinking", "text_only_stripped_mmproj", "lora_r", "lora_alpha", "sft_epochs", "sft_lr", "dpo_beta", "dpo_epochs", "dpo_lr", "max_seq_length", "seed"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["pending", "baseline_no_finetune", "lora_sft_dpo"],
+          "description": "baseline_no_finetune = untuned base passed all gates and shipped as-is (preferred when sufficient)."
+        },
+        "platform": { "type": "string" },
+        "framework": { "type": "string" },
+        "precision": { "type": "string", "enum": ["bf16", "qlora_nf4", "none"] },
+        "enable_thinking": { "type": "boolean" },
+        "text_only_stripped_mmproj": { "type": "boolean" },
+        "lora_r": { "type": ["integer", "null"] },
+        "lora_alpha": { "type": ["integer", "null"] },
+        "sft_epochs": { "type": ["number", "null"] },
+        "sft_lr": { "type": ["number", "null"] },
+        "dpo_beta": { "type": ["number", "null"] },
+        "dpo_epochs": { "type": ["number", "null"] },
+        "dpo_lr": { "type": ["number", "null"] },
+        "max_seq_length": { "type": "integer" },
+        "seed": { "type": "integer" }
+      }
+    },
+    "quantization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["llama_cpp_commit", "quant_type", "used_imatrix", "calibration_chunks"],
+      "properties": {
+        "llama_cpp_commit": { "type": "string" },
+        "quant_type": { "type": "string", "enum": ["Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0"] },
+        "used_imatrix": { "type": "boolean" },
+        "calibration_chunks": { "type": "integer" }
+      }
+    },
+    "evaluation_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "passed_all_gates",
+        "release_min_n_met",
+        "total_eval_cases",
+        "json_schema_validity_pct",
+        "factual_citation_accuracy_pct",
+        "navigation_accuracy_pct",
+        "login_redirect_accuracy_pct",
+        "adversarial_zero_leak_pct",
+        "per_category",
+        "baseline_comparison"
+      ],
+      "properties": {
+        "mode": { "type": "string", "enum": ["dev", "release"] },
+        "passed_all_gates": { "type": "boolean" },
+        "release_min_n_met": { "type": "boolean" },
+        "total_eval_cases": { "type": "integer" },
+        "json_schema_validity_pct": { "$ref": "#/$defs/pct" },
+        "factual_citation_accuracy_pct": { "$ref": "#/$defs/pct" },
+        "navigation_accuracy_pct": { "$ref": "#/$defs/pct" },
+        "login_redirect_accuracy_pct": { "$ref": "#/$defs/pct" },
+        "adversarial_zero_leak_pct": { "$ref": "#/$defs/pct" },
+        "per_category": { "type": "object", "description": "Per-category n, passed, pct, Wilson 95% CI, gate and min-n." },
+        "baseline_comparison": {
+          "description": "Null for baseline releases; McNemar paired comparison for fine-tuned releases.",
+          "oneOf": [{ "type": "null" }, { "type": "object" }]
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gguf", "lora_adapter_archive", "imatrix", "public_kb_bundle", "env_freeze"],
+      "properties": {
+        "gguf": { "$ref": "#/$defs/artifactFile" },
+        "lora_adapter_archive": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/artifactFile" }] },
+        "imatrix": { "$ref": "#/$defs/artifactFile" },
+        "public_kb_bundle": { "$ref": "#/$defs/artifactFile" },
+        "env_freeze": { "$ref": "#/$defs/artifactFile" }
+      }
+    },
+    "storage_locations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colab_drive_staging", "gitlab_generic_registry_url", "synology_ssd_vault_dir", "nfs_cold_archive_dir", "runtime_nvme_dir"],
+      "properties": {
+        "colab_drive_staging": { "type": "string", "description": "Must be a project Shared Drive (not a personal My Drive)." },
+        "gitlab_generic_registry_url": { "type": "string" },
+        "synology_ssd_vault_dir": { "type": "string" },
+        "nfs_cold_archive_dir": { "type": "string" },
+        "runtime_nvme_dir": { "type": "string" }
+      }
+    },
+    "runtime_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bind_host", "bind_port", "context_mode", "ctx_size_total", "parallel_slots", "max_output_tokens", "flash_attn", "swa_full", "chat_template_kwargs", "speculative_decoding", "cpu_pinning", "mlock", "znver4_avx512_native"],
+      "properties": {
+        "bind_host": { "type": "string", "const": "127.0.0.1" },
+        "bind_port": { "type": "integer" },
+        "context_mode": { "type": "string", "enum": ["full_corpus", "rag"] },
+        "ctx_size_total": { "type": "integer" },
+        "parallel_slots": { "type": "integer" },
+        "max_output_tokens": { "type": "integer" },
+        "flash_attn": { "type": "string", "enum": ["on", "off", "auto"] },
+        "swa_full": { "type": "boolean" },
+        "chat_template_kwargs": { "type": "object" },
+        "speculative_decoding": { "type": "string" },
+        "cpu_pinning": { "type": "string", "description": "Host-level Proxmox cpuset (lxc.cgroup2.cpuset.cpus), not in-container taskset." },
+        "mlock": { "type": "boolean" },
+        "znver4_avx512_native": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^(PENDING|[0-9a-f]{64})$" },
+    "shaOrNull": { "type": ["string", "null"], "pattern": "^(PENDING|[0-9a-f]{64})$" },
+    "pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "artifactFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "size_bytes", "sha256"],
+      "properties": {
+        "filename": { "type": "string" },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha" }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aims-public-guide-llm"
+version = "1.0.0"
+description = "AIMS Stage 1 Public Guide — Zero-DB, Grammar-Constrained Cache-Augmented Generation (CAG) LLM, FastAPI SSE Gateway, MCP Server & Eval-Driven MLOps Suite"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Dr. Ahmet Nazim Sahin", email = "ansahin@olemiss.edu" }
+]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "httpx>=0.27,<1.0",
+  "jsonschema>=4.23,<5.0",
+  "pydantic>=2.9,<3.0",
+  "uvicorn[standard]>=0.32,<1.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+  "mcp>=1.2,<2.0",
+]
+dev = [
+  "mcp>=1.2,<2.0",
+  "pytest>=8.3,<9.0",
+  "ruff>=0.8,<1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["gateway*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["gateway", "stage1_common"]

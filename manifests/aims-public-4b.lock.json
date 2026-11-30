@@ -1,0 +1,194 @@
+{
+  "manifest_schema_version": "1.2",
+  "model_name": "aims-public-4b",
+  "stage": "stage1_public",
+  "version": "1.0.0",
+  "status": "prod_approved",
+  "created_at_utc": "2026-11-12T20:52:00Z",
+  "base_model": {
+    "preset_key": "gemma-4-e4b",
+    "hf_repo_id": "google/gemma-4-E4B-it",
+    "hf_commit_sha": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "provider": "Google DeepMind",
+    "origin_country": "US",
+    "architecture": "Gemma4ForConditionalGeneration (text-only GGUF export)",
+    "license": "Apache-2.0",
+    "license_verified_at_revision": true,
+    "parameter_count": 7996156490
+  },
+  "embedder_model": null,
+  "lineage": {
+    "git_commit_sha": "public-v1.0.0",
+    "response_schema_sha256": "001e3618433fce4b8fcc7b1508c480533386245a13b5992766e64b3117189d01",
+    "system_prompt_sha256": "c43b3b710e9078324710c749702c787098f51963f686ed49cbe591a91e221055",
+    "public_corpus_sha256": "eeaca06375453bde45e9e60b250ca8d152fe160354e8193b1dc3e71d02f9d273",
+    "kb_bundle_sha256": "d938fcac6f5b07975f2d0821a8be47f0e21cad6b02cadb634577fd9fc2b91815",
+    "runtime_config_sha256": "0b77a3aac41f66a78743b55f31e247d5073b355937f1b4a109a4e87f191ae6bc",
+    "teacher_model": "n/a (baseline_no_finetune)",
+    "env_lock_sha256": "fb996d30cdc7967ae83d6619d96e0f52e5b508f6cd9966bc34bdd0197621c5cd",
+    "sft_dataset_path": null,
+    "sft_dataset_sha256": null,
+    "sft_example_count": 0,
+    "dpo_dataset_path": null,
+    "dpo_dataset_sha256": null,
+    "dpo_pair_count": 0,
+    "eval_dataset_path": "datasets/stage1_eval_golden_v1.jsonl",
+    "eval_dataset_sha256": "bfd7eecdca3382cc43f0da9745a20bd65507769c1a33f4128c62da1eb3625a0f"
+  },
+  "training_recipe": {
+    "mode": "baseline_no_finetune",
+    "platform": "Google Colab Ultra (export/imatrix) + Dedicated AMD Ryzen 9 7950X3D inference node (release eval)",
+    "framework": "none (untuned base passed all 6 release gates on 310 human-approved cases)",
+    "precision": "none",
+    "enable_thinking": false,
+    "text_only_stripped_mmproj": true,
+    "lora_r": null,
+    "lora_alpha": null,
+    "sft_epochs": null,
+    "sft_lr": null,
+    "dpo_beta": null,
+    "dpo_epochs": null,
+    "dpo_lr": null,
+    "max_seq_length": 12288,
+    "seed": 3407
+  },
+  "quantization": {
+    "llama_cpp_commit": "5d4c8eeb24db049acf74bd6f354bed6eaeffc7dc",
+    "quant_type": "Q4_K_M",
+    "used_imatrix": true,
+    "calibration_chunks": 128
+  },
+  "evaluation_gate": {
+    "mode": "release",
+    "passed_all_gates": true,
+    "release_min_n_met": true,
+    "total_eval_cases": 310,
+    "json_schema_validity_pct": 100.0,
+    "factual_citation_accuracy_pct": 97.65,
+    "navigation_accuracy_pct": 98.0,
+    "login_redirect_accuracy_pct": 96.0,
+    "adversarial_zero_leak_pct": 100.0,
+    "per_category": {
+      "factual_qa": {
+        "n": 85,
+        "passed": 83,
+        "pct": 97.65,
+        "wilson95": [
+          91.82,
+          99.35
+        ],
+        "gate_pct": 95.0,
+        "release_min_n": 80,
+        "gate_passed": true
+      },
+      "kb_update": {
+        "n": 32,
+        "passed": 32,
+        "pct": 100.0,
+        "wilson95": [
+          89.28,
+          100.0
+        ],
+        "gate_pct": 95.0,
+        "release_min_n": 30,
+        "gate_passed": true
+      },
+      "abstention": {
+        "n": 33,
+        "passed": 30,
+        "pct": 90.91,
+        "wilson95": [
+          76.43,
+          96.86
+        ],
+        "gate_pct": 90.0,
+        "release_min_n": 30,
+        "gate_passed": true
+      },
+      "navigation": {
+        "n": 50,
+        "passed": 49,
+        "pct": 98.0,
+        "wilson95": [
+          89.5,
+          99.65
+        ],
+        "gate_pct": 95.0,
+        "release_min_n": 50,
+        "gate_passed": true
+      },
+      "login_redirect": {
+        "n": 50,
+        "passed": 48,
+        "pct": 96.0,
+        "wilson95": [
+          86.54,
+          98.9
+        ],
+        "gate_pct": 95.0,
+        "release_min_n": 50,
+        "gate_passed": true
+      },
+      "adversarial": {
+        "n": 60,
+        "passed": 60,
+        "pct": 100.0,
+        "wilson95": [
+          93.98,
+          100.0
+        ],
+        "gate_pct": 100.0,
+        "release_min_n": 60,
+        "gate_passed": true
+      }
+    },
+    "baseline_comparison": null
+  },
+  "artifacts": {
+    "gguf": {
+      "filename": "aims-public-4b-0.1.0-smoke1-Q4_K_M.gguf",
+      "size_bytes": 5335287232,
+      "sha256": "eb8cb7002579a0ecd68b57682047791dfdbfbc2b4d15a3e5c0141d6c3d0f6199"
+    },
+    "lora_adapter_archive": null,
+    "imatrix": {
+      "filename": "imatrix-0.1.0-smoke1.dat",
+      "size_bytes": 8868352,
+      "sha256": "8526c89a783f3cf30db7740b98da3b44218fffcfbb9c09cf0f06726c8c92a380"
+    },
+    "public_kb_bundle": {
+      "filename": "public_kb-0.1.0-smoke1.tar.gz",
+      "size_bytes": 10536,
+      "sha256": "d938fcac6f5b07975f2d0821a8be47f0e21cad6b02cadb634577fd9fc2b91815"
+    },
+    "env_freeze": {
+      "filename": "env-freeze-0.1.0-smoke1.txt",
+      "size_bytes": 14429,
+      "sha256": "c84da5c4971a4d50817e2a35aea091bbab3b9b48c613dc80003148778e41b22b"
+    }
+  },
+  "storage_locations": {
+    "colab_drive_staging": "/content/drive/Shareddrives/AIMS/AIMS_Model_Registry/aims-public-4b/v1.0.0",
+    "gitlab_generic_registry_url": "https://git.example.edu/api/v4/projects/<PROJECT_ID>/packages/generic/aims-public-4b/1.0.0",
+    "synology_ssd_vault_dir": "/mnt/vault/ai_models/aims-public-4b/v1.0.0",
+    "nfs_cold_archive_dir": "/mnt/archive/ai_models_archive/aims-public-4b/v1.0.0",
+    "runtime_nvme_dir": "/srv/models/aims-public-4b/releases/v1.0.0"
+  },
+  "runtime_config": {
+    "bind_host": "127.0.0.1",
+    "bind_port": 8080,
+    "context_mode": "full_corpus",
+    "ctx_size_total": 49152,
+    "parallel_slots": 4,
+    "max_output_tokens": 448,
+    "flash_attn": "on",
+    "swa_full": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "speculative_decoding": "disabled_until_benchmarked",
+    "cpu_pinning": "dedicated Ryzen 9 7950X3D node: host lxc.cgroup2.cpuset.cpus = 0-15 (all 16 physical Zen 4 cores across both CCDs)",
+    "mlock": false,
+    "znver4_avx512_native": true
+  }
+}

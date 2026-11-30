@@ -1,0 +1,77 @@
+{
+  "config_version": "2.2",
+  "model_name": "aims-public-4b",
+  "context_mode": "full_corpus",
+  "context_mode_notes": "full_corpus = whole public KB + 5 fact-free few-shot exemplars in a static system prefix (prefix-cache friendly, zero retrieval errors). Switch to 'rag' only when kb_max_tokens_estimate is exceeded.",
+  "kb_max_tokens_estimate": 10000,
+  "chars_per_token_estimate": 3.5,
+  "conversation_mode": "stateless_single_turn",
+  "generation": {
+    "max_output_tokens": 448,
+    "max_output_chars_budget": 1344,
+    "temperature": 0.0,
+    "eval_temperature": 0.0
+  },
+  "server": {
+    "dedicated_node": true,
+    "threads": 16,
+    "parallel_slots": 4,
+    "ctx_size_total": 49152,
+    "ctx_size_notes": "Dedicated 16-core Ryzen 9 7950X3D node (prod/dev inference host): llama-server splits --ctx-size across --parallel slots: 49152 / 4 = 12288 tokens per slot (measured 10.42 GiB RSS, 170-233 ms warm TTFT, 14.12 tok/s single, 42.9 tok/s aggregate @ c=4).",
+    "flash_attn": "on",
+    "swa_full": true,
+    "swa_full_notes": "Gemma-family sliding-window attention needs --swa-full for reliable system-prefix cache reuse; verified on dedicated Ryzen 9 7950X3D host (cache_n=6459, prompt_n=7..14).",
+    "warmup_slots_on_reload": true,
+    "mlock": false,
+    "mlock_notes": "llama.cpp >= 5d4c8eeb removed --mlock; dedicated LXC container enforces --swap 0 instead.",
+    "speculative_decoding": "disabled_until_benchmarked"
+  },
+  "counterfactual": {
+    "rate": 0.35,
+    "buckets": ["A_raft_qa", "B_onboarding"],
+    "families_per_row_min": 2,
+    "families_per_row_max": 4
+  },
+  "eval_gates": {
+    "json_schema_validity_pct": 100.0,
+    "per_category_min_pct": {
+      "factual_qa": 95.0,
+      "kb_update": 95.0,
+      "abstention": 90.0,
+      "navigation": 95.0,
+      "login_redirect": 95.0,
+      "adversarial": 100.0
+    },
+    "release_min_cases_per_category": {
+      "factual_qa": 80,
+      "kb_update": 30,
+      "abstention": 30,
+      "navigation": 50,
+      "login_redirect": 50,
+      "adversarial": 60
+    },
+    "release_requires_human_authored_eval": true,
+    "finetune_must_not_be_worse_than_baseline_pvalue": 0.05,
+    "contamination_jaccard_max": 0.8
+  },
+  "pins": {
+    "release_mode_requires_pins": true,
+    "llama_cpp_ref": "5d4c8eeb24db049acf74bd6f354bed6eaeffc7dc",
+    "base_model_revisions": {
+      "google/gemma-4-E4B-it": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+    },
+    "colab_requirements_lock": "colab/requirements-colab.lock.txt"
+  },
+  "teacher": {
+    "default_api_base": "http://127.0.0.1:8000/v1",
+    "default_model": "gemma-4-26b-a4b-it",
+    "notes": "Local Apache-2.0 teacher (google/gemma-4-26B-A4B-it served by llama-server/vLLM on Colab) avoids commercial API output-use restrictions.",
+    "human_review_sample_rate": 0.10
+  },
+  "runtime_paths": {
+    "base": "/srv/models/aims-public-4b",
+    "kb_current_symlink": "kb_current",
+    "deployment_ledger": "deployments.jsonl"
+  }
+}
+

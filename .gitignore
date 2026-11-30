@@ -1,0 +1,41 @@
+# OS & editor metadata
+.DS_Store
+._*
+Icon?
+.vscode/
+.idea/
+
+# Secrets & local environment files
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.log
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Notebook checkpoints & scratch workdirs
+.ipynb_checkpoints/
+work_*/
+
+# Heavy model weights & generated release bundles
+*.gguf
+*.safetensors
+*.pt
+*.pth
+imatrix-*.dat
+public_kb-*.tar.gz
+public_kb-*.sha256
+*-lora-*.tar.gz

@@ -1,0 +1,28 @@
+# ==============================================================================
+# AIMS Stage 1 (`aims-public-4b`) — Pinned Google Colab ML Stack
+# ==============================================================================
+# Captured from verified Colab Ultra baseline run `v0.1.0-smoke1` (2026-11-12):
+#   - Python: 3.13.16 | Colab base PyTorch: torch==2.14.1+cu130 (pre-installed)
+#   - llama.cpp: 5d4c8eeb24db049acf74bd6f354bed6eaeffc7dc
+#   - Full 732-package VM audit freeze: AIMS_Model_Registry/aims-public-4b/v0.1.0-smoke1/env-freeze-0.1.0-smoke1.txt
+#
+# NOTE: Do NOT add Colab-specific `+cu130` / RAPIDS system wheels here so `pip install -r`
+# remains cleanly reproducible across Colab CUDA patch images.
+# ==============================================================================
+accelerate==1.15.0
+bitsandbytes==0.50.2
+cut-cross-entropy==25.1.1
+datasets==4.8.5
+hf_transfer==0.1.9
+huggingface_hub==1.33.0
+jsonschema==4.26.0
+peft==0.21.2
+safetensors==0.8.0
+sentencepiece==0.2.2
+tokenizers==0.23.3
+transformers==5.17.0
+trl==1.15.0
+tyro==1.0.17
+unsloth==2026.11.4
+unsloth_zoo==2026.11.4
+

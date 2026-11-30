@@ -1,0 +1,32 @@
+{
+  "01_what_is_aims.md": {
+    "frontend/src/views/Home.vue": "9fa00653c74569f7fccbd058a523771b4b6dae36ad699d81028a0849f8498a04",
+    "frontend/src/views/About.vue": "a565bed39b716b208ae2ed68f2ce9d69e351046bf635978d54b43dbcb99b7d40"
+  },
+  "02_institutions_team_and_funding.md": {
+    "frontend/src/views/About.vue": "a565bed39b716b208ae2ed68f2ce9d69e351046bf635978d54b43dbcb99b7d40",
+    "frontend/src/views/Documentation.vue": "014eb1887016d6735512ebcfcfaf4ecec4db9cfa59313e59dd8fbc7b91482bae"
+  },
+  "03_models_and_national_datasets.md": {
+    "frontend/src/views/Documentation.vue": "014eb1887016d6735512ebcfcfaf4ecec4db9cfa59313e59dd8fbc7b91482bae"
+  },
+  "04_account_registration_and_login.md": {
+    "frontend/src/views/Register.vue": "0b7d2580d3cf57f0b0a8cca2528c702f556ae15916371b0e7291f6c20e3d40c8",
+    "frontend/src/views/Login.vue": "4e7ef094c1179c6ad43f6abcd91475be9be5df7e5f55bd4cfd372be71e3b429a",
+    "frontend/src/views/Terms.vue": "8ca4ce95c8365918a8e1885992dd9883310f5f59030bbda21b50762c30d67a3f"
+  },
+  "05_getting_started_four_step_workflow.md": {
+    "frontend/src/views/DocumentationGettingStarted.vue": "39938571e0c4c64ba6fd53905ce9b89472a273eea19e49de6464e065ea99eb9a"
+  },
+  "06_navigation_publications_and_terms.md": {
+    "frontend/src/router/index.js": "788e57bd24e1ea4b345dce9d665f13ef834c9e8fda513b15d91678b13a5bd3b7",
+    "frontend/src/views/Documentation.vue": "014eb1887016d6735512ebcfcfaf4ecec4db9cfa59313e59dd8fbc7b91482bae",
+    "frontend/src/views/Changelog.vue": "adf34c1e8bb52e86b9c97839b7a386a7e42c37fe7c403771f8692a74a819bc7b",
+    "frontend/src/views/Terms.vue": "8ca4ce95c8365918a8e1885992dd9883310f5f59030bbda21b50762c30d67a3f"
+  },
+  "07_public_guide_boundaries_and_faq.md": {
+    "frontend/src/views/DocumentationGettingStarted.vue": "39938571e0c4c64ba6fd53905ce9b89472a273eea19e49de6464e065ea99eb9a",
+    "frontend/src/views/Documentation.vue": "014eb1887016d6735512ebcfcfaf4ecec4db9cfa59313e59dd8fbc7b91482bae"
+  },
+  "08_watershed_modeling_concepts.md": {}
+}
